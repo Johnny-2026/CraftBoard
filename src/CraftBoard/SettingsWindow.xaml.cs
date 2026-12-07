@@ -18,6 +18,7 @@ public partial class SettingsWindow : Window
 {
     private readonly WidgetSettings _settings;
     private readonly WeatherService _weatherService;
+    private readonly StartupService _startupService = new();
     private readonly ScoreboardView _preview;
     private readonly HashSet<TextBox> _invalidEditors = new();
     private IReadOnlyDictionary<string, string> _previewValues = new Dictionary<string, string>();
@@ -66,9 +67,11 @@ public partial class SettingsWindow : Window
         _suppress = false;
         _ready = true;
         Loaded += Window_Loaded;
+        Activated += (_, _) => RefreshStartupSetting();
         SizeChanged += (_, _) => UpdateResponsiveLayout();
         ShowPage(0);
         UpdateContentCount();
+        RefreshStartupSetting();
         RefreshPreview(_previewValues, true, string.Empty);
     }
 
@@ -120,6 +123,34 @@ public partial class SettingsWindow : Window
     }
 
     public void AllowClose() => _allowClose = true;
+
+    private void RefreshStartupSetting()
+    {
+        if (!_ready || _closed) return;
+        var readable = _startupService.TryRead(out var enabled, out var currentLocation, out var error);
+        var previousSuppress = _suppress;
+        _suppress = true;
+        try { StartupCheck.IsChecked = readable ? enabled : null; }
+        finally { _suppress = previousSuppress; }
+        StartupCheck.IsEnabled = readable;
+        StartupStatusText.Text = !readable ? error ?? "无法读取开机启动项，请重新打开设置后重试。"
+            : !enabled ? "已关闭。开启后会在登录时后台启动，只显示计分板，不弹出设置。"
+            : currentLocation ? "已为当前用户注册。登录后会在后台启动，不弹出设置窗口。"
+            : "已有其他位置的启动项。关闭后重新开启，可改为当前程序路径。";
+        StartupStatusText.Foreground = ResourceBrush(readable ? "MutedBrush" : "ErrorBrush");
+    }
+
+    private void Startup_Changed(object sender, RoutedEventArgs e)
+    {
+        if (!_ready || _suppress) return;
+        var success = _startupService.TrySetEnabled(StartupCheck.IsChecked == true, out var error);
+        RefreshStartupSetting();
+        if (!success)
+        {
+            StartupStatusText.Text = error ?? "开机启动设置未能保存，请重试。";
+            StartupStatusText.Foreground = ResourceBrush("ErrorBrush");
+        }
+    }
 
     private void Window_Loaded(object sender, RoutedEventArgs e)
     {

@@ -18,6 +18,7 @@ Minecraft 风格的 Windows 桌面计分板。C# / .NET 10 / WPF / Win32。
 - **透明度**：背景透明度只改变背景；整体透明度同时改变文字和背景。
 - **标题和内容**：设置中直接编辑。每行末尾可写 `| 数字` 作为分数，空行用于留白。分数列可整体隐藏。
 - **实时预览**：所有设置自动应用并保存，无需编辑配置文件。
+- **开机自启动**：在“显示与交互 → 开机启动”中切换。默认关闭；开启后在当前用户登录 Windows 时后台启动，只显示计分板，不弹出设置窗口，无需管理员权限。
 
 示例：
 
@@ -65,6 +66,8 @@ Minecraft 风格的 Windows 桌面计分板。C# / .NET 10 / WPF / Win32。
 
 如果设置因临时占用或访问错误而无法读取，写入默认值前会先保留 `.unread` 原文件备份；原文件无法保留时停止保存，避免覆盖已有设置。
 
+自启动只会在你操作开关时写入或删除当前用户的 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 中的 `cn.johnny.CraftBoard` 项。请先将免安装程序放到固定目录再开启；移动程序后，关闭再开启一次可更新启动路径。开关读取 Windows 中的实际注册项，不依赖 JSON 配置。若曾在 Windows 的“启动应用”或任务管理器中单独禁用此项，需要在那里重新允许。自启动使用默认配置目录。
+
 ## 从源码构建
 
 安装 .NET 10 SDK，在项目目录运行：
@@ -76,7 +79,7 @@ dotnet run --project tests/CraftBoard.WeatherTests -c Release
 .\build.ps1
 ```
 
-发布产物在 `artifacts/CraftBoard-win-x64/` 和 `artifacts/CraftBoard-win-x64.zip`。程序不设置开机启动，不修改系统或游戏配置。
+发布产物在 `artifacts/CraftBoard-win-x64/` 和 `artifacts/CraftBoard-win-x64.zip`。程序不会默认开启自启动，不修改游戏配置。
 
 构建脚本默认只编译打包；如你自行需要运行附带的测试，可执行 `./build.ps1 -RunTests`。
 

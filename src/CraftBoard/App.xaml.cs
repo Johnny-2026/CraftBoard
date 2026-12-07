@@ -53,8 +53,11 @@ public partial class App : Application
             _instance = new Mutex(true, identity, out _ownsMutex);
             if (!_ownsMutex)
             {
-                try { using var signal = EventWaitHandle.OpenExisting(identity + ".Show"); signal.Set(); }
-                catch (WaitHandleCannotBeOpenedException) { }
+                if (Array.IndexOf(e.Args, "--background") < 0)
+                {
+                    try { using var signal = EventWaitHandle.OpenExisting(identity + ".Show"); signal.Set(); }
+                    catch (WaitHandleCannotBeOpenedException) { }
+                }
                 Shutdown();
                 return;
             }
