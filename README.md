@@ -2,7 +2,7 @@
 
 奇异搞笑 vibecoding 我的世界计分板。
 
-Minecraft 风格的 Windows 桌面计分板。C# / .NET 10 / WPF / Win32，命名空间以 `cn.johnny` 开头。
+Minecraft 风格的 Windows 桌面计分板。C# / .NET 10 / WPF / Win32。
 
 ## 运行
 
