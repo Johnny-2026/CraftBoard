@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.vs/
+artifacts/
+output/
+*.user
+*.log
+
+# Local authoring state and implementation plans
+.serena/
+.superpowers/
+.codex/
+.agents/
+docs/superpowers/
+docs/progress.md
+AGENTS.md

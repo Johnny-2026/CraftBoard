@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/CraftBoard.ico</ApplicationIcon>
+    <AssemblyName>CraftBoard</AssemblyName>
+    <RootNamespace>cn.johnny.CraftBoard</RootNamespace>
+    <Version>1.0.0</Version>
+    <Company>CraftBoard</Company>
+    <Description>Minecraft 风格桌面计分板</Description>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../CraftBoard.Core/CraftBoard.Core.csproj" /></ItemGroup>
+</Project>
